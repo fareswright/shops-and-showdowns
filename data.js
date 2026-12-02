@@ -27,8 +27,8 @@ const rn=id=>pic('relics',id,RELICS[id].img,'ri')+RELICS[id].n,rcol=id=>{const p
 // ======================================================================
 //  STARTER CARDS (every class starts with these)
 // ======================================================================
-card('strike','Strike','any',-1,1,'a',{dmg:6,bg:'#d40000'},undefined,'Images/Cards/Colorless/Strike.png'); // bg goes INSIDE the {} braces; 'undefined' = auto-generated description; then the image path
-card('defend','Defend','any',-1,1,'s',{blk:5,bg:'#4a7fc1'},undefined,'Images/Cards/Colorless/Defend.png');
+card('strike','Strike','any',-1,1,'a',{dmg:6,bg:'#d40000'},undefined,'Images/Cards/colorless/Strike.png'); // bg goes INSIDE the {} braces; 'undefined' = auto-generated description; then the image path
+card('defend','Defend','any',-1,1,'s',{blk:5,bg:'#4a7fc1'},undefined,'Images/Cards/colorless/Defend.png');
 
 // ======================================================================
 //  COLORLESS CARDS  (any class can get these in shops and rewards)
@@ -449,10 +449,10 @@ const CLASSES={
  knight:{name:'Fighter',img:'Images/Classes/Fighter.png',col:'#4a7fc1',bg:'gray',hp:90,relic:'Larmor',deck:'strike strike strike strike defend defend defend defend tactmind duel'},
  summoner:{name:'Warlock',img:'Images/Classes/Warlock.png',col:'#7b4fc4',bg:'white',hp:65,relic:'orb',deck:'strike strike strike defend defend defend blast blast wisp hexw'},
  sorcerer:{name:'Sorcerer',img:'Images/Classes/Sorcerer.png',col:'#d4502e',bg:'gray',hp:65,relic:'wand',deck:'strike strike strike defend defend defend defend fireball metamagic wildsurge'},
- rogue:{name:'Rogue',col:'#3d9970',bg:'#424242',hp:75,relic:'picks',deck:'strike strike strike defend defend defend stab flurry dart dodge'},
- barbarian:{name:'Barbarian',col:'#d40000',bg:'white',hp:100,relic:'famhier',deck:'strike strike strike strike defend defend defend b_unarmored rage reckatk'},
- paladin:{name:'Paladin',col:'#d4af37',bg:'white',hp:90,relic:'holysym',deck:'strike strike strike defend defend defend defend p_smite p_faith p_aura'},
- ranger:{name:'Ranger',col:'#2e7d32',bg:'white',hp:75,relic:'bow',deck:'strike strike strike defend defend defend defend r_mark r_long r_poison'},
+  rogue:{name:'Rogue',img:'Images/Classes/Rogue.png',col:'#3d9970',bg:'#424242',hp:75,relic:'picks',deck:'strike strike strike defend defend defend stab flurry dart dodge'},
+ barbarian:{name:'Barbarian',img:'Images/Classes/Barbarian.png',col:'#d40000',bg:'white',hp:100,relic:'famhier',deck:'strike strike strike strike defend defend defend b_unarmored rage reckatk'},
+ paladin:{name:'Paladin',img:'Images/Classes/Paladin.png',col:'#d4af37',bg:'white',hp:90,relic:'holysym',deck:'strike strike strike defend defend defend defend p_smite p_faith p_aura'},
+ ranger:{name:'Ranger',img:'Images/Classes/Ranger.png',col:'#2e7d32',bg:'white',hp:75,relic:'bow',deck:'strike strike strike defend defend defend defend r_mark r_long r_poison'},
  wizard:{name:'Wizard',img:'Images/Classes/Wizard.jfif',col:'#2a7fd4',bg:'white',hp:75,relic:'wizbook',deck:'strike strike strike defend defend defend defend w_bolt w_prep w_ward'},
  bard:{name:'Bard',col:'#c2185b',img:'Images/Classes/Bard.webp',bg:'white',hp:75,relic:'inst',deck:'strike strike strike defend defend defend defend d_mock d_inspire d_jack'},
  artificer:{name:'Artificer',img:'Images/Classes/Artificer.webp',col:'#b87333',bg:'white',hp:95,relic:'forgehammer',deck:'strike strike strike defend defend defend defend a_bolt a_tinker a_infuse fates'},
