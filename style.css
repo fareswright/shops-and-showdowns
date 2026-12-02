@@ -1,0 +1,337 @@
+/* =====================================================================
+   SHOPS & SHOWDOWNS: INN POKER THEME
+   Sections: 1 colours + table · 2 panels, signs, buttons · 3 playing cards · 4 poker chips (relics) · 5 drinks (potions)
+             6 deck holders (classes) · 7 the tavern (shop) · 8 battle · 9 overlays and small things
+   IMAGE BACKGROUND DEFAULTS: the colour behind each kind of picture when an item has no colour of its own (give one item its own colour with bg:'...' in data.js).
+   Any CSS colour works: #fff, white, transparent, rgb(), or #000000aa.
+   ===================================================================== */
+:root{
+ --bg-card:color-mix(in srgb,#caa24a 22%,#f6efdc);   /* card art box */
+ --bg-relic:#ffffff40;                                 /* the inner disc of a poker chip (relic) */
+ --bg-relic-icon:#ffffff30;                            /* tiny relic icon next to relic names */
+ --bg-class:color-mix(in srgb,#caa24a 22%,#f6efdc);    /* class portraits */
+ --bg-event:#2a1a0c;                                   /* encounter pictures */
+ --bg-icon:transparent;                                /* tiny status icons */
+}
+
+/* ---------- 1. COLOURS + THE TABLE ---------- */
+:root{--felt:#15663c;--felt-d:#0a3d24;--wood:#5a3417;--wood-d:#2e1a0a;--brass:#d9a93b;--brass-d:#8a651a;--cream:#f6efdc;--ink:#2a2118;--red:#b3262b;
+ --bg:#0a3d24;--fg:#f3ead2;--pn:#0f4a2e;--bd:#caa24a;--ac:#b3262b;--gl:#e8c15a;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;color:var(--fg);font:15px/1.4 Georgia,serif;min-height:100vh;position:relative;
+ background:
+  radial-gradient(ellipse at 50% 25%,#1f8450 0,#15663c 42%,#0a3d24 100%),
+  repeating-linear-gradient(45deg,#ffffff07 0 2px,transparent 2px 5px);
+ background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ box-shadow:inset 0 0 0 12px #5a3417,inset 0 0 0 16px #2e1a0a,inset 0 0 0 18px #8a651a,inset 0 0 160px #000c}
+body::after{content:"";position:fixed;left:50%;bottom:-38vh;width:150vw;height:70vh;transform:translateX(-50%);border:3px solid #ffffff1c;border-radius:50%;pointer-events:none;z-index:0}
+#app{position:relative;z-index:1;max-width:1000px;margin:auto;padding:26px 24px 32px}
+
+/* ---------- 2. PANELS, SIGNS, BUTTONS ---------- */
+h1,h2,h3{font-family:Rye,Cinzel,Georgia,serif;font-weight:400;letter-spacing:.05em;margin:.4em 0;color:var(--gl);text-shadow:0 2px 0 #0008}
+h1{font-size:clamp(28px,6vw,48px);text-align:center;margin:0}
+h3.sec{font-family:Cinzel,Georgia,serif;font-weight:800;font-size:15px;letter-spacing:.18em;text-transform:uppercase;margin:18px 0 0;display:flex;align-items:center;gap:10px}
+h3.sec::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--brass),transparent)}
+.sign{position:relative;max-width:720px;margin:14px auto 22px;padding:12px 22px;text-align:center;border-radius:10px;border:4px solid #2a1808;
+ background:linear-gradient(#6f4727,#3b220f);box-shadow:0 10px 20px #000a,inset 0 0 0 3px #8a5a2b}
+.sign::before,.sign::after{content:"";position:absolute;top:-24px;width:4px;height:24px;background:linear-gradient(#ddd,#888)}
+.sign::before{left:16%}.sign::after{right:16%}
+.sub{font-style:italic;color:#f0dfb8;margin-top:2px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;padding:8px 4px}
+.pn{background:linear-gradient(#0f5a37e0,#0a3d24e0);border:2px solid #0007;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 6px 16px #0009,inset 0 0 30px #0006;outline:2px dashed #d9a93b88;outline-offset:-7px}
+.pn.foe{background:linear-gradient(#5a1c1ce0,#34100fe0);outline-color:#e0705088}
+.pn.act{box-shadow:0 0 22px #e8c15aaa,0 6px 16px #0009,inset 0 0 30px #0006}
+button{background:linear-gradient(#d4504a,#8f1d22);color:#fff3d6;border:2px solid var(--brass);border-radius:999px;padding:8px 18px;font:800 13px Cinzel,Georgia,serif;letter-spacing:.07em;text-transform:uppercase;cursor:pointer;
+ box-shadow:0 3px 0 #4a0e10,0 6px 10px #0008,inset 0 0 0 2px #0003;transition:transform .1s,filter .1s}
+button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.12)}button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,.c:focus-visible{outline:3px solid var(--gl);outline-offset:3px}
+button.g{background:linear-gradient(#7d4d24,#4a2a10);color:#f0dfb8;border-color:#a77a3a;box-shadow:0 3px 0 #1e1006,0 6px 10px #0008,inset 0 0 0 2px #0003}
+button.go{display:block;margin:22px auto 6px;padding:14px 34px;font-size:17px;background:linear-gradient(#f2d06b,#c8982f);color:#3a2808;border-color:#7a5a14;box-shadow:0 4px 0 #6a4c10,0 10px 16px #000a}
+input{font:inherit;padding:7px 10px;border-radius:8px;border:2px solid #a98a45;background:var(--cream);color:var(--ink);width:90px}
+.e{color:#ff8a76;font-weight:700}.m{color:#7fe0a0;font-weight:700}.l{color:#ffbe5c;font-weight:700}.n{color:#c9b3ff;font-weight:700}
+.tag{display:inline-flex;align-items:center;background:#f0e4c4;color:var(--ink);border:1px solid #a98a45;border-radius:999px;padding:1px 9px;margin:2px;font-size:12px}
+.ds{font-size:12px;opacity:.9}
+#t{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:30;background:var(--cream);color:var(--ink);padding:9px 18px;border-radius:8px;border:2px solid var(--brass);box-shadow:0 6px 14px #000a;opacity:0;transition:.3s;pointer-events:none;font-style:italic}
+
+/* ---------- 3. PLAYING CARDS ---------- */
+.c{--art:122px;--artmin:84px;position:relative;width:168px;height:262px;display:flex;flex-direction:column;cursor:pointer;color:var(--ink);background:#fbf6e8;
+ border:4px solid var(--k);border-radius:14px;box-shadow:0 6px 14px #0009,0 1px 0 #fff8 inset;transition:transform .15s,box-shadow .15s}
+.c:hover{transform:translateY(-8px) scale(1.04);z-index:5;box-shadow:0 14px 22px #000b}
+.c.x{opacity:.5;filter:grayscale(.5)}
+/* art on top, title laid over its bottom edge */
+.c .top{position:relative;flex:none;height:var(--art);border-radius:10px 10px 0 0;overflow:hidden;background:var(--bg-card)}
+.art{height:100%;font-size:0;background:var(--bg-card)}
+.c .top::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,color-mix(in srgb,var(--k) 55%,#000) 100%);pointer-events:none}
+.c h4{position:absolute;z-index:1;left:0;right:0;bottom:0;margin:0;padding:0 8px 5px 8px;font-family:Cinzel,Georgia,serif;font-weight:800;font-size:13px;line-height:1.1;letter-spacing:.02em;text-align:center;color:#fff;text-shadow:0 1px 3px #000}
+/* cost chip (top-left) */
+.c b{position:absolute;z-index:3;left:-11px;top:-11px;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-size:16px;color:#fff;border:2px solid #fff;
+ background:radial-gradient(circle,#b3262b 0 55%,transparent 56%),repeating-conic-gradient(#fff 0 20deg,#b3262b 20deg 40deg);box-shadow:0 3px 5px #0008;text-shadow:0 1px 2px #0008}
+/* type strip */
+.c i{flex:none;display:block;text-align:center;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000a;
+ background:var(--k);border-bottom:2px solid #0005}
+.c p{margin:0;flex:1 1 0;min-height:0;overflow:hidden;display:flex;flex-flow:row wrap;justify-content:center;align-content:center;align-items:center;gap:5px 4px;text-align:center;font-size:12px;line-height:1.25;padding:5px 7px 15px}
+.c p br{display:none}.c p>span:not(.kw){flex:0 0 100%;max-width:100%}
+.c p .kw{font-size:9px;letter-spacing:.04em;padding:0 5px;margin:0 0 1px}
+.c p .pic.ic{width:1em;height:1em;vertical-align:-.15em}
+.c .e{color:#b3261e}.c .m{color:#1f7a45}.c .l{color:#a86100}.c .n{color:#6a46b8}
+/* rarity gem: sits on the bottom edge, never covers anything */
+.c::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);z-index:3;background:var(--rc,#aaa);border:2px solid #fff;box-shadow:0 1px 3px #0008}
+/* copies owned (deck viewer): top-right badge */
+.c .cnt{position:absolute;z-index:4;right:-9px;top:-9px;min-width:26px;height:26px;padding:0 5px;box-sizing:border-box;border-radius:13px;background:#1d1409;color:#f3ead2;border:2px solid var(--gl);font:800 12px/22px Cinzel,Georgia,serif;text-align:center;box-shadow:0 2px 5px #000a}
+.c.sp{border-style:dashed}
+
+.c.c{border-color:#666}.c.c .top::after{background:linear-gradient(transparent,#222)}
+.kw{display:inline-block;font-size:10px;line-height:1.5;text-transform:uppercase;letter-spacing:.05em;background:#2a2118cc;color:#f6efdc;border-radius:4px;padding:0 5px;margin:1px;font-weight:700}
+.it{text-align:center}.it button{margin-top:8px}
+.it button.buy{background:linear-gradient(#f2d06b,#c8982f);color:#3a2808;border-color:#7a5a14;box-shadow:0 3px 0 #6a4c10,0 6px 10px #0008}
+.it.poor{opacity:.55}.it.sold{opacity:.35;width:110px;padding:40px 0;border:2px dashed var(--brass);border-radius:10px}
+
+/* ---------- 4. POKER CHIPS (relics) ---------- */
+.pchip{--s:64px;--chip:#b3262b;--edge:#fff;width:var(--s);height:var(--s);margin:0 auto 6px;border-radius:50%;position:relative;flex:none;display:flex;align-items:center;justify-content:center;font-size:0;
+ background:repeating-conic-gradient(var(--edge) 0 22.5deg,var(--chip) 22.5deg 45deg);box-shadow:0 4px 8px #000a,inset 0 0 0 2px #0004;overflow:visible}
+.pchip::before{content:"";position:absolute;inset:11%;border-radius:50%;background:var(--chip);border:2px dashed var(--edge)}
+.pchip .pic{position:relative;z-index:1;width:62%;height:62%;box-sizing:border-box;padding:11%;border-radius:50%;background-color:var(--bg-relic);background-origin:content-box;background-clip:padding-box}
+.pchip.gold{--chip:#c9962b;--edge:#fff1b8}.pchip.white{--chip:#e9e4d6;--edge:#3a3a3a}.pchip.red{--chip:#b3262b;--edge:#fff}
+.pchip.blue{--chip:#2457b8;--edge:#fff}.pchip.green{--chip:#1f8a4c;--edge:#fff}.pchip.black{--chip:#222;--edge:#d9a93b}
+.pic.ri{display:inline-block;box-sizing:border-box;padding:3px;background-origin:content-box;background-clip:padding-box;width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:4px;border:2px dashed #fffa;background-color:var(--bg-relic-icon);box-shadow:0 1px 3px #0008}
+.chipcard{width:170px;text-align:center}
+
+/* ---------- 5. DRINKS (potions) ---------- */
+.drink{--h:92px;position:relative;display:block;width:var(--h);height:var(--h);margin:6px auto 12px}
+.drink.sm{--h:30px;display:inline-block;vertical-align:middle;margin:0 8px 0 0}
+.drink .pic{width:100%;height:100%;background-color:transparent!important;background-size:contain;filter:drop-shadow(0 4px 4px #0009);transition:transform .15s}
+.drink::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:8px;border-radius:50%;background:radial-gradient(#000a,transparent 70%);z-index:-1}
+.drink.sm::after{display:none}
+/* safety net: if an older game.js still emits the cup markup, flatten it so only the png shows */
+.drink .glass{display:contents}.drink .foam,.drink .handle{display:none}
+.drink.sm .pic{filter:drop-shadow(0 2px 2px #0008)}
+.mitem:hover .drink .pic,.drinkbtn:hover .drink .pic{transform:translateY(-3px) scale(1.06)}
+.mitem{width:150px;text-align:center}.mitem b{display:block;font-family:Cinzel,Georgia,serif;font-style:normal;font-size:14px;line-height:1.2}.mitem small{display:block;margin-top:2px}
+.menu{background:linear-gradient(#27382f,#1b2a23);border:8px solid #6b4423;border-radius:8px;outline:2px solid #2a1808;outline-offset:-1px;font-style:italic;color:#eae6d6;box-shadow:0 8px 18px #000a,inset 0 0 40px #0008}
+.menu .mtitle{font-family:Rye,Cinzel,Georgia,serif;font-style:normal;text-align:center;font-size:20px;color:#f3ead2;border-bottom:2px dashed #eae6d655;padding-bottom:6px}
+.drinkbtn{display:inline-flex;align-items:center;padding:6px 14px 6px 10px}.drinkbtn .drink.sm{margin-right:8px}
+.drinkcard{width:170px;text-align:center;color:var(--ink);background:linear-gradient(#fbf5e4,#efe5c8);border:3px solid var(--brass);border-radius:12px;padding:10px 8px;box-shadow:0 5px 12px #000a}
+.drinkcard h4{font-family:Cinzel,Georgia,serif;margin:4px 0}.drinkcard p{margin:0;font-size:12px}
+.drinkcard .e{color:#b3261e}.drinkcard .m{color:#1f7a45}.drinkcard .l{color:#a86100}
+
+/* ---------- 6. DECK HOLDERS (class picker) ---------- */
+.shelf{display:flex;flex-wrap:wrap;gap:128px 26px;justify-content:center;align-items:stretch;padding:112px 0 24px}
+.deckbox{position:relative;isolation:isolate;z-index:0;display:flex;flex-direction:column;width:214px;cursor:pointer;transition:transform .18s}
+.deckbox:hover,.deckbox:focus-within{transform:translateY(-8px) scale(1.03);z-index:10}
+.dcards{position:absolute;left:50%;top:-100px;width:128px;height:152px;transform:translateX(-50%);z-index:1;transition:transform .2s}
+.deckbox:hover .dcards{transform:translateX(-50%) translateY(-12px)}
+.dcards>i{position:absolute;inset:0;background:var(--cream);border:2px solid var(--ink);border-radius:8px;box-shadow:0 2px 4px #0006;transition:transform .2s}
+.dcards>i:nth-child(1){transform:rotate(-8deg)}.dcards>i:nth-child(2){transform:rotate(7deg)}
+.deckbox:hover .dcards>i:nth-child(1){transform:rotate(-14deg) translateX(-10px)}.deckbox:hover .dcards>i:nth-child(2){transform:rotate(13deg) translateX(10px)}
+.dtop{position:absolute;inset:0;background:var(--cream);border:3px solid var(--k);border-radius:8px;padding:6px;box-shadow:0 2px 6px #0008}
+.dtop .por{width:100%!important;height:100%!important;border-radius:5px;border:0;box-shadow:none}
+.dfront{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:16px 14px 14px;text-align:center;border-radius:6px 6px 14px 14px;border:3px solid #2a1808;
+ background:repeating-linear-gradient(90deg,#00000010 0 3px,transparent 3px 7px),linear-gradient(#7a4a22,#4a2a10);box-shadow:0 10px 18px #000a,inset 0 0 0 3px #a77a3a,inset 0 0 0 5px #2a1808}
+.plate{display:inline-block;font-family:Rye,Cinzel,Georgia,serif;font-size:19px;color:#3a2808;padding:3px 16px;border-radius:4px;border:2px solid #7a5a14;background:linear-gradient(#f2d06b,#c8982f);box-shadow:0 2px 0 #0006}
+.dstat{margin:6px 0;font-weight:700;color:#f0dfb8;letter-spacing:.08em}
+.drelic{display:flex;gap:8px;align-items:center;text-align:left;font-size:12px;color:#f0dfb8;margin-bottom:10px}
+.drelic .pchip{--s:46px;margin:0}
+.dfront button{width:100%;margin-top:auto}.drelic{flex:1;margin-bottom:12px}
+
+/* ---------- 7. THE TAVERN (shop) ---------- */
+.topbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.topbar h2{margin:0}
+.pot{margin-left:auto;font:800 15px Cinzel,Georgia,serif;color:#3a2808;background:linear-gradient(#f2d06b,#c8982f);border:2px solid #7a5a14;border-radius:999px;padding:4px 16px 4px 12px;box-shadow:0 3px 0 #6a4c10}
+.pot::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px;background:repeating-conic-gradient(#fff 0 22.5deg,#b3262b 22.5deg 45deg);border:1px solid #0006}
+.score{font:800 14px Cinzel,Georgia,serif;letter-spacing:.1em}
+.stash{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.house{display:flex;gap:10px;flex-wrap:wrap}
+.nametag{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+
+/* ---------- 8. BATTLE ---------- */
+.bar{height:16px;background:#0009;border:2px solid var(--brass-d);border-radius:8px;overflow:hidden;margin:4px 0}.bar>div{height:100%;background:linear-gradient(#ee6a54,#a52a1c);transition:width .4s}
+.orb{display:inline-block;min-width:28px;height:28px;line-height:24px;border-radius:50%;text-align:center;font-weight:700;color:#3a2808;margin:0 4px;border:2px dashed #fff9;background:radial-gradient(#ffe38a,#d9a93b);box-shadow:0 2px 4px #0008}
+.log{font-size:12px;opacity:.85;min-height:50px;text-align:center}
+.stg{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:48px;margin:4px 0}.stg small{opacity:.6}
+.stg .pl{font:800 12px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;padding:2px 14px;border-radius:4px;background:linear-gradient(#f2d06b,#c8982f);color:#3a2808;border:2px solid #7a5a14}.stg.me .pl{background:linear-gradient(#6fa2ff,#2457b8);color:#fff;border-color:#163a7a}
+.sc{zoom:.85}.sc .c{pointer-events:none;transform:none;box-shadow:0 0 26px color-mix(in srgb,var(--k) 75%,transparent),0 5px 12px #000a}.sc.pop{animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:translateY(-70px) scale(.4) rotate(-12deg);opacity:0}}
+.hit{animation:hit .4s}@keyframes hit{25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-4px)}}
+.fl{position:fixed;z-index:9;font:800 26px Cinzel,serif;text-shadow:0 2px 5px #000;pointer-events:none;animation:fl 1.2s ease-out forwards;white-space:nowrap}@keyframes fl{from{transform:translate(-50%,0)}to{transform:translate(-50%,-75px);opacity:0}}
+.bn{position:fixed;left:50%;top:38%;z-index:9;font:400 clamp(28px,7vw,54px) Rye,Cinzel,serif;color:var(--gl);text-shadow:0 3px 12px #000;pointer-events:none;animation:bn 1.2s forwards}
+@keyframes bn{0%{transform:translate(-50%,0) scale(.6);opacity:0}20%{transform:translate(-50%,0) scale(1);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-30px);opacity:0}}
+.pulse{animation:pls 1s infinite}@keyframes pls{50%{box-shadow:0 0 14px var(--gl)}}
+/* your hand is fanned like cards held at the table */
+#hd{justify-content:center;gap:0;padding:16px 10px 8px}#hd .c{flex:none;margin:0 -10px;transform:rotate(var(--r,0deg)) translateY(var(--y,0px))}
+#hd .c:hover{transform:translateY(-18px) scale(1.07) rotate(0deg);z-index:8}
+#hd .c:nth-child(1){--r:-7deg;--y:10px}#hd .c:nth-child(2){--r:-5deg;--y:5px}#hd .c:nth-child(3){--r:-3deg;--y:2px}#hd .c:nth-child(4){--r:-1deg}#hd .c:nth-child(5){--r:1deg}
+#hd .c:nth-child(6){--r:3deg;--y:2px}#hd .c:nth-child(7){--r:5deg;--y:5px}#hd .c:nth-child(8){--r:7deg;--y:10px}#hd .c:nth-child(9){--r:8deg;--y:14px}#hd .c:nth-child(10){--r:9deg;--y:18px}
+/* log + chat = the bar tab (a sidebar next to the fight; stacks under it on narrow screens) */
+#app:has(.bt){max-width:1360px}
+.bt{display:flex;gap:14px;align-items:flex-start}.bm{flex:1;min-width:0}
+.fd{padding:8px}#fd{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;font-size:13px;padding:2px}
+.pn.fd{background:linear-gradient(#f3e8c8,#e6d6a8);color:var(--ink);outline-color:#8a651a88}
+.pn.fd h3{color:#6a1d1d;text-shadow:none}
+.fd.sb{width:300px;flex:none;position:sticky;top:10px;height:calc(100vh - 56px);display:flex;flex-direction:column;box-sizing:border-box;margin-top:10px}
+.fd.sb h3{margin:0 0 6px;font-size:16px}.fd.sb #fd{max-height:none;flex:1 1 auto;min-height:0}
+.bb{max-width:84%;padding:5px 10px;border-radius:12px;line-height:1.35;background:#00000012}.bb small{display:block;font-size:10px;opacity:.65;text-transform:uppercase;letter-spacing:.05em}
+.bb.me{align-self:flex-end;background:#2457b833}.bb.op{align-self:flex-start;background:#b3262b33}.bb.ch{border-radius:16px;font-style:italic}
+.sy{align-self:center;font-size:11px;opacity:.6;letter-spacing:.08em;text-transform:uppercase}
+.chip{display:inline-block;background:var(--k);color:#fff;border-radius:5px;padding:0 7px;font-weight:700;font-size:12px}
+.cin{display:flex;gap:6px;margin-top:8px}.em{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.em button{padding:3px 10px;font-size:11px}
+
+/* ---------- 9. OVERLAYS AND SMALL THINGS ---------- */
+.pic{display:block;width:100%;height:100%;background:center/contain no-repeat}
+.pic.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:middle;margin-right:2px;border-radius:3px;background-color:var(--bg-icon)}
+/* encounter picture: a peephole in a back-room door. brass bezel, studded rim, dark lens vignette and a glass glint */
+.pic.ev{position:relative;width:190px;height:190px;max-width:70%;aspect-ratio:1;margin:14px auto 20px;border-radius:50%;background-size:cover;background-position:center;background-color:var(--bg-event);
+ box-shadow:inset 0 0 28px 6px #000d,inset 0 0 0 3px #0008,0 0 0 5px #2a180a,0 0 0 11px #c9a227,0 0 0 13px #6b4a12,0 0 0 15px #1d1409,0 10px 22px 8px #000b}
+.pic.ev::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px dotted #fff0b8;opacity:.85;pointer-events:none;filter:drop-shadow(0 1px 0 #6b4a12)}
+.pic.ev::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:radial-gradient(ellipse 70% 45% at 30% 18%,#fff6,transparent 70%),linear-gradient(145deg,#ffffff1a 0 40%,transparent 41%),radial-gradient(circle,transparent 55%,#0007 100%)}
+@media(max-width:600px){.pic.ev{width:150px;height:150px}}
+.por{width:64px;height:64px;border-radius:14px;border:3px solid var(--k);background:var(--bg-class);overflow:hidden;flex:none;font-size:0;box-shadow:0 0 12px color-mix(in srgb,var(--k) 60%,transparent)}
+#dk{display:none;position:fixed;inset:0;z-index:20;background:#04180eee;overflow:auto;padding:22px}
+.dkb{max-width:1000px;margin:auto;background:linear-gradient(#0f5a37,#0a3d24);border:6px solid #5a3417;border-radius:12px;padding:14px;box-shadow:0 0 0 2px #2e1a0a,0 14px 30px #000}
+.pk{zoom:.62;gap:8px;padding:4px 0}.pk .c{pointer-events:none}.pk .c:hover{transform:none}
+@media(max-width:900px){.bt{flex-direction:column}.fd.sb{width:auto;align-self:stretch;position:static;height:auto}.fd.sb #fd{max-height:220px;flex:none}}
+@media(max-width:640px){
+ #app{padding:20px 12px 24px}
+ .c{width:112px;height:178px;padding:5px}.c h4{font-size:10px}.c p{font-size:9.5px}.c{--art:72px;--artmin:46px}
+ #hd{flex-wrap:nowrap;overflow-x:auto;padding-bottom:14px;justify-content:flex-start}#hd .c{margin:0 -4px}
+ .shelf{gap:116px 16px}.deckbox{width:100%;max-width:300px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* hover tooltips + image-only relics/potions in the battle panel */
+.tipb{position:relative;display:inline-flex;vertical-align:middle}
+.tipx{display:none;position:absolute;z-index:60;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:230px;background:#fbf6e8;color:var(--ink);border:2px solid #c9a227;border-radius:10px;padding:6px 10px;
+ font:400 12px/1.35 Georgia,serif;letter-spacing:0;text-transform:none;text-align:center;white-space:normal;box-shadow:0 6px 14px #000c;pointer-events:none}
+.tipb:hover .tipx,.tipb:focus-visible .tipx{display:block}
+.rbtn .ri{width:30px;height:30px;margin:2px 3px;cursor:help;border-style:solid;border-color:#d9a93b}
+.belt{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}
+button.pbtn{width:44px;height:44px;padding:0;margin:2px 3px;border-radius:50%;border:2px solid #c9a227;background:radial-gradient(circle at 35% 30%,#2d7350,#0d3a24);box-shadow:0 2px 5px #000a;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-transform:none;letter-spacing:0;transition:transform .12s}
+button.pbtn .drink{--h:32px;margin:0}button.pbtn .drink::after{display:none}
+button.pbtn:hover:not(:disabled){transform:translateY(-2px);border-color:#ffe08a}
+button.pbtn:disabled{opacity:.5;cursor:default}
+.tipx .e{color:#b3261e}.tipx .m{color:#1f7a45}.tipx .l{color:#a86100}.tipx .n{color:#6a46b8}
+/* tooltips must sit above everything, including the hand of cards */
+#pf,#pm{position:relative;z-index:40}#hd{position:relative;z-index:1}
+.tipb:hover{z-index:80}.tipb:hover .tipx{z-index:90}
+.orb.tipb{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.tipx .kw{font-size:10px}
+.tag.tipb{cursor:help}
+/* shop: everything on one screen on desktop */
+.shop{width:min(1500px,96vw);margin-left:calc(50% - min(750px,48vw))}
+.shop h3.sec{margin:8px 0 0;font-size:13px}
+.shop .topbar{gap:16px}.shop .topbar .go{display:inline-block;margin:0 0 0 auto;padding:10px 26px;font-size:15px}
+.shop .row{padding:6px 2px;gap:12px}
+.shop .cards7{flex-wrap:nowrap;justify-content:center}
+.shop .cards7 .it{flex:none}
+.shop .it.sold{width:168px;height:262px;box-sizing:border-box;padding:0;display:flex;align-items:center;justify-content:center}
+.slow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(250px,.8fr);gap:18px;align-items:start}
+.slow .row{flex-wrap:nowrap;justify-content:center;align-items:stretch}
+.slow .it{flex:1 1 0;min-width:0}
+.slow .it.sold{width:auto;height:auto;padding:30px 0;flex:1 1 0}
+.slow .chipcard{width:auto;margin:4px 0;padding:8px}.slow .chipcard small{font-size:11px;display:block}
+.slow .menu{margin:4px 0;padding:8px 8px 10px}.slow .mitem{width:auto}.slow .mitem small{font-size:11px}
+.slow .menu .row{gap:8px}
+.slow .it button{margin-top:6px;padding:6px 10px;font-size:12px}
+.shop .house{flex-direction:column;gap:8px;margin:4px 0}.shop .house button{width:100%}
+.shop .stash{display:block;margin:6px 0;padding:8px 12px}.shop .stash>div{margin:2px 0}
+.shop .stash .rbtn .ri,.shop .stash .rbtn .drink{margin:2px 3px}
+@media(max-width:1250px){.shop .cards7 .c{zoom:.88}.shop .it.sold{width:148px;height:230px}}
+@media(max-width:1000px){.shop{width:auto;margin-left:0}.shop .cards7{flex-wrap:wrap}.slow{grid-template-columns:1fr}}
+.slow .it{display:flex;flex-direction:column}.slow .it .chipcard,.slow .it .mitem{flex:1}.slow .it button{margin-top:6px}
+
+/* ================= class picker (carousel) ================= */
+.cwrap{display:flex;align-items:center;gap:12px}
+button.arr{flex:none;width:56px;height:56px;border-radius:50%;padding:0;font-size:34px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 8px #000a}
+button.arr:disabled{opacity:.25}
+.shelf{flex:1;min-width:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:0 30px;padding:150px 0 8px;zoom:var(--sz,1)}
+.shelf .deckbox{width:auto;animation:cslide .28s ease-out}
+@keyframes cslide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.dcards{width:150px;height:186px;top:-142px}
+.dfront{padding:16px 16px 16px}.plate{font-size:24px;padding:3px 20px}.dstat{margin:8px 0;font-size:16px}
+.drelic{gap:10px;font-size:13px;margin-bottom:14px;line-height:1.3}.drelic .pchip{--s:54px}.drelic small{font-size:12px}
+.dfront button{padding:10px;font-size:14px}
+.cdots{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0 0}
+.cdots .cnt{font-size:13px;opacity:.85;margin-right:6px}
+button.dot{width:13px;height:13px;padding:0;border-radius:50%;border:2px solid var(--gl);background:transparent;box-shadow:none;min-width:0}
+button.dot.on{background:var(--gl)}
+@media(min-width:900px){
+ #app:has(.shelf){max-width:1500px;padding:10px 20px 12px;--sz:1.05}
+ #app:has(.shelf) .sign{margin:10px auto 6px;padding:6px 20px;max-width:560px}
+ #app:has(.shelf) .sign h1{font-size:clamp(24px,3.6vw,38px)}
+ #app:has(.shelf) .sub{font-size:13px;margin:0}
+}
+@media(min-width:900px) and (max-height:1000px){#app:has(.shelf){--sz:1}}
+@media(min-width:900px) and (max-height:900px){#app:has(.shelf){--sz:.92}}
+@media(min-width:900px) and (max-height:800px){#app:has(.shelf){--sz:.8}}
+@media(min-width:900px) and (max-height:700px){#app:has(.shelf){--sz:.68}}
+@media(min-width:900px) and (max-height:620px){#app:has(.shelf){--sz:.58}}
+@media(max-width:899px){.shelf{padding-top:120px}.dcards{width:110px;height:136px;top:-100px}}
+
+/* ================= battle: one screen (desktop) ================= */
+@media(min-width:900px){
+ #app:has(.bt){max-width:1600px;padding:8px 14px}
+ .bt{--z:1;height:calc(100vh - 16px);align-items:stretch}
+ .bm{display:flex;flex-direction:column;min-height:0}
+ .bt .pn{margin:4px 0;padding:6px 12px}
+ .bt .por{width:46px!important;height:46px!important;border-width:2px}
+ .bt .bar{height:12px;margin:0}
+ #pf,#pm{flex:none}#pf>div,#pm>div{gap:10px!important}
+ .pl1{display:flex;align-items:center;gap:10px;min-height:20px}.pl1 .bar{flex:1}.pl1 .trn{font-size:12px;opacity:.9;white-space:nowrap}
+ .pl2{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;min-height:30px;margin-top:2px}
+ .pitems{margin-left:auto;display:inline-flex;align-items:center}
+ .bt .rbtn .ri{width:24px;height:24px;margin:1px 3px}
+ .bt .belt{display:inline-flex;margin:0 0 0 6px;vertical-align:middle}.bt button.pbtn{width:32px;height:32px;margin:1px 3px}.bt button.pbtn .drink{--h:24px}
+ #sg{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:visible;text-align:center}
+ #sg .sc{zoom:calc(var(--z)*.8)}
+ #hd{flex:none;flex-wrap:nowrap;justify-content:center;padding:10px 8px 30px;margin:0}
+ #hd .c{zoom:var(--z);margin:0 calc(var(--ov,10px)*-1)}
+ #ct{position:relative;z-index:60;flex:none;margin:2px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+ .fd.sb{height:auto;position:static;margin:4px 0;width:290px}
+}
+@media(min-width:900px) and (max-height:1000px){.bt{--z:1}}
+@media(min-width:900px) and (max-height:900px){.bt{--z:.96}}
+@media(min-width:900px) and (max-height:800px){.bt{--z:.88}}
+@media(min-width:900px) and (max-height:700px){.bt{--z:.76}}
+
+/* name plate on the class screen: a small brass-and-wood plaque, centred under the sign */
+.namebar{display:flex;flex-direction:column;align-items:center;gap:4px;margin:6px 0 2px}
+.nplate{display:inline-flex;align-items:center;gap:10px;padding:5px 7px 5px 18px;border-radius:999px;border:2px solid #7a5a14;color:#f2d06b;font:700 13px Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;
+ background:linear-gradient(#4a2c14,#2c190a);box-shadow:0 3px 8px #0009,inset 0 0 0 2px #0007,inset 0 1px 0 #ffffff22}
+.nplate input{width:170px!important;border:2px solid #0008;border-radius:999px;background:#f3e6c4;color:#2a1808;padding:5px 14px;font:600 15px Georgia,serif;letter-spacing:0;text-transform:none;text-align:center;box-shadow:inset 0 2px 4px #0005}
+.namebar .ds{font-size:12px;font-style:italic;color:#f0dfb8;opacity:.9;text-align:center}
+@media(min-width:900px){#app:has(.shelf){min-height:100vh;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}}
+/* pick-a-card overlay (random draw) sits on top of the shop */
+.ovl{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:#000b;animation:fadein .18s}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.ovbox{max-width:96vw;max-height:96vh;overflow:auto;text-align:center;padding:14px 26px 18px;border-radius:16px;border:3px solid #2a1808;outline:2px dashed #d9a93b88;outline-offset:-9px;
+ background:linear-gradient(#0f5a37,#0a3d24);box-shadow:0 14px 40px #000}
+.ovbox h2{margin:.1em 0}.ovbox p{margin:2px 0 8px}
+.ovbox .row{justify-content:center;flex-wrap:nowrap;gap:22px;padding:8px 4px}
+.ovbox .c{zoom:var(--oz,1)}
+.ovbox .it{flex:none}
+@media(max-width:700px){.ovbox .row{flex-wrap:wrap}}
+/* reward screen: one screen, centred */
+.rew{text-align:center}
+.rew h1{font-size:clamp(24px,4.2vh,40px);margin:0}
+.rew p{margin:3px 0}.rew h3{margin:8px 0 2px;font-size:15px}
+.rew .row{justify-content:center;flex-wrap:nowrap;gap:16px;padding:6px 0}
+.rew .c{zoom:var(--rz,1)}
+.rew .rchoice{width:200px;cursor:pointer;margin:4px 0;padding:8px}.rew .rchoice small{font-size:11px}
+@media(max-width:700px){.rew .row{flex-wrap:wrap}}
+.shelf .deckbox{width:100%;max-width:310px;justify-self:center}
+.cwrap{max-width:1080px;margin:0 auto}
+
+/* shop stash: one row each, arrows to page */
+.shop .stash{padding:8px 10px}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-height:40px}
+.srow>b{flex:0 0 100%;font-size:12px;line-height:1.1}
+.sview{flex:1;min-width:0;display:flex;align-items:center;min-height:34px;white-space:nowrap}
+.sview small{opacity:.7}
+button.sarr{flex:none;width:24px;height:24px;min-width:0;padding:0;border-radius:50%;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center}
+button.sarr:disabled{opacity:.3}
+
+.shop{transform-origin:top center}
+
+.pslot{display:inline-block;flex:none;width:30px;height:30px;margin:2px 3px;border-radius:50%;border:2px dashed #d9a93b99;background:#00000030;box-sizing:border-box}
