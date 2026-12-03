@@ -455,7 +455,7 @@ const CLASSES={
  ranger:{name:'Ranger',img:'Images/Classes/Ranger.png',col:'#2e7d32',bg:'white',hp:75,relic:'bow',deck:'strike strike strike defend defend defend defend r_mark r_long r_poison'},
  wizard:{name:'Wizard',img:'Images/Classes/Wizard.jfif',col:'#2a7fd4',bg:'white',hp:75,relic:'wizbook',deck:'strike strike strike defend defend defend defend w_bolt w_prep w_ward'},
  bard:{name:'Bard',col:'#c2185b',img:'Images/Classes/Bard.webp',bg:'white',hp:75,relic:'inst',deck:'strike strike strike defend defend defend defend d_mock d_inspire d_jack'},
- artificer:{name:'Artificer',img:'Images/Classes/Artificer.webp',col:'#b87333',bg:'white',hp:95,relic:'forgehammer',deck:'strike strike strike defend defend defend defend a_bolt a_tinker a_infuse fates'},
+ artificer:{name:'Artificer',img:'Images/Classes/Artificer.webp',col:'#b87333',bg:'white',hp:95,relic:'forgehammer',deck:'strike strike strike defend defend defend defend a_bolt a_tinker a_infuse'},
 };
 
 // ======================================================================
