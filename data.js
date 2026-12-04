@@ -71,7 +71,7 @@ card('wolfbite','Wolf Bite','any',-1,0,'a',{dmg:6,ex:1,eth:1,bg:'white'});
 const WP=(id,n,fx,img,d)=>card(id,n,'any',-1,0,fx.dmg?'a':'s',{...fx,ex:1,wpn:1},d,img);
 WP('lance','Lance',{dmg:10,vuln:2,bg:'white'});
 WP('Lsword','Longsword',{dmg:9,hits:2,weak:2,bg:'white'});
-WP('Shield','Shield',{bdmg:1,blk:15,bg:'white'});
+WP('shield','Shield',{bdmg:1,blk:15,bg:'white'});
 WP('rapier','Rapier',{dmg:5,hits:2,draw:1,bg:'white'});
 WP('warhammer','Warhammer',{dmg:12,vuln:1,bg:'white'});
 WP('handaxe','Handaxe',{dmg:4,hits:3,bg:'white'});
@@ -96,7 +96,7 @@ const WEAPONS=['lance','Lsword','rapier','handaxe','spear','mace','flail','whip'
 const SP=(id,n,cost,fx,img,d)=>card(id,n,'spell',-1,cost,fx.dmg?'a':'s',{...fx,ex:1},d,img);
 SP('mmissile','Magic Missile',1,{dmg:4,hits:3,bg:'white'});
 SP('burnhands','Burning Hands',1,{dmg:11,bg:'white'});
-SP('shieldsp','Shield',0,{blk:8,bg:'white'});
+SP('shieldsp','Magic Shield',0,{blk:8,bg:'white'});
 SP('magearmor','Mage Armor',1,{blk:13,bg:'white'});
 SP('thunderwave','Thunderwave',1,{dmg:7,weak:1,bg:'white'});
 SP('sleep','Sleep',1,{weak:2,vuln:2,bg:'white'});
